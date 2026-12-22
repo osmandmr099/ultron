@@ -89,9 +89,9 @@ Electron + React  ──HTTP on 127.0.0.1──>  Python service (FastAPI)
 
 ### Project agent
 
-1. **Review.** Simple code checks find broken links, wrong ids and spelling mistakes. The model then reads each file with the notes from the earlier files.
+1. **Review.** Simple code checks find broken links, wrong ids, spelling mistakes, unclosed brackets or tags, and text that is added as if it were a number. The model then reads each file with the notes from the earlier files.
 2. **Plan.** Your message becomes a plan: which findings to solve, in which files.
-3. **Edit.** The model rewrites one file at a time. A version that breaks a link, changes a price or another number on the page during a fix, or looks incomplete is not saved.
+3. **Edit.** The model rewrites one file at a time. A version that breaks a link, leaves a bracket or tag open, changes a price or another number on the page during a fix, or looks incomplete is not saved.
 4. **Check.** Ultron reviews the changed scripts again and fixes what is left. Findings that are already solved leave the list, and it says which ones it could not solve.
 
 It edits without asking, but only inside the folder you opened. It does not delete your files, run commands or read hidden and secret files such as `.env`. A backup is kept before every change. The local model is the default, so your code stays on your computer unless you choose **Cloud**.
@@ -134,11 +134,11 @@ We also measured the project agent on three small websites with mistakes that we
 
 | Website | Known mistakes | Found in the first review | Fixed after "solve every finding" | False alarms |
 |---|---|---|---|---|
-| `kahve-duragi` | 13 | 10 | 12 | 0 |
+| `kahve-duragi` | 13 | 11 | 12 | 0 |
 | `reading-list` | 10 | 8 | 8 | 0 |
-| `club-page` | 11 | 8 | 10 | 2 |
+| `club-page` | 11 | 8 | 10 | 0 |
 
-We used the first two websites while writing the prompts and checks. `club-page` was written afterwards and nothing was changed for it. An earlier version of the agent fixed the same number of mistakes in three runs on each website. Some mistakes are found by code checks and some by the model. A mistake can be fixed without being listed, because the model rewrites the whole file. Fixes were checked with text patterns, not by running the websites. A review took about one minute and fixing took one to two minutes.
+We used the first two websites while writing the prompts and checks. `club-page` was written afterwards and nothing was changed for it. Results can differ between runs: while we were testing, one run on `kahve-duragi` fixed 11 of 13, and one earlier version saved a script that was cut off. Such files are refused now. Some mistakes are found by code checks and some by the model. A mistake can be fixed without being listed, because the model rewrites the whole file. Fixes were checked with text patterns and a check for broken files, not by running the websites. A review took 36 to 48 seconds and fixing took 53 to 92 seconds.
 
 To run the measurements yourself:
 

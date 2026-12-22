@@ -8,7 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from ultron.db import Database
-from ultron.project import checks, session, spelling
+from ultron.project import checks, session, spelling, structure
 from ultron.project.agent import ProjectAgent
 from ultron.project.workspace import ProjectError, Workspace
 from ultron.prompts import PROJECT_PLAN_SCHEMA, RECHECK_SCHEMA, REVIEW_SCHEMA
@@ -238,3 +238,62 @@ def test_fixes_do_not_change_prices(site):
     assert (site / "index.html").read_text(encoding="utf-8") == page
     collect(agent.work({"mode": "change", "kinds": [], "files": ["index.html"], "instruction": "Set the price to 7."}))
     assert (site / "index.html").read_text(encoding="utf-8") == wrong
+
+
+@pytest.mark.parametrize(("name", "text"), [
+    ("cart.js", "function clear() {\n  cart.length = 0\n  render\n"),
+    ("cart.js", "const text = `total ${sum(1}`\n"),
+    ("cart.js", "const text = 'open\n"),
+    ("style.css", ".a {\n  color: red;\n"),
+    ("index.html", "<html><body><main><p>Hi</main></body>\n"),
+    ("index.html", "<div><section></div></section>"),
+    ("app.py", "def go(:\n    pass\n"),
+    ("data.json", '{"a": 1'),
+])
+def test_cut_off_or_broken_files_are_noticed(name, text):
+    assert structure.problem(name, text)
+
+
+@pytest.mark.parametrize(("name", "text"), [
+    ("cart.js", "const a = `x ${b.map((c) => `<li>${c}</li>`).join('')} }`\nconst d = /[/)]\\(/g.test(a) // it's (\nconst e = 4 / 2 /* ( */\n"),
+    ("style.css", ".a::before {\n  content: '}';\n}\n"),
+    ("index.html", "<!doctype html><html><body><ul><li>One<li>Two</ul><img src='a.png'><br><script>if (1 < 2) go('<div>')</script></body></html>"),
+    ("app.py", "def go():\n    pass\n"),
+])
+def test_valid_files_are_not_reported(name, text):
+    assert structure.problem(name, text) is None
+
+
+def test_a_cut_off_script_is_never_saved(site):
+    (site / "app.js").write_text("function show() {\n  document.getElementById('totl').textContent = 1\n}\nshow()\n", encoding="utf-8", newline="")
+    before = (site / "app.js").read_text(encoding="utf-8")
+    cut = "function show() {\n  document.getElementById('total').textContent = 1\n  sho\n"
+    events = collect(ProjectAgent(Workspace(site), ScriptedClient(edits={"app.js": [cut]}), findings=[idea("Wrong id", 2, "app.js")]).work({"mode": "fix", "kinds": [], "files": [], "instruction": "Fix it."}))
+    assert (site / "app.js").read_text(encoding="utf-8") == before
+    assert any(event.get("state") == "failed" for event in events)
+
+
+def test_a_class_typo_that_moves_stays_in_the_list(site):
+    page = PAGE.replace("<p id", '<p class="card"></p><p class="car"></p>\n<p id')
+    (site / "index.html").write_text(page, encoding="utf-8", newline="")
+    (site / "style.css").write_text(".card { color: red; }\n", encoding="utf-8", newline="")
+    workspace = Workspace(site)
+    known = [{**item, "id": 900} for item in checks.run(workspace, {"index.html": page, "style.css": ".card { color: red; }"}) if "Class car" in item["title"]]
+    assert len(known) == 1
+    moved = page.replace('class="card"', 'class="x"').replace('class="car"', 'class="card"').replace('class="x"', 'class="car"')
+    client = ScriptedClient(edits={"index.html": [moved, moved]})
+    agent = ProjectAgent(workspace, client, findings=known)
+    collect(agent.work({"mode": "fix", "kinds": [], "files": [], "instruction": "Fix it."}))
+    assert any("this problem is still there" in message for message in client.messages)
+    assert [item["title"] for item in agent.findings] == ["Class car is probably card"]
+
+
+@pytest.mark.parametrize(("script", "reported"), [
+    ("let total = 0\nadd(button.dataset.price)\ntotal += item.price\n", True),
+    ("let total = 0\nadd(Number(button.dataset.price))\ntotal += item.price\n", False),
+    ("let total = 0\nadd(button.dataset.price)\ntotal += parseFloat(item.price)\n", False),
+    ("label.textContent = button.dataset.price\n", False),
+])
+def test_text_that_is_added_as_a_number_is_found(script, reported):
+    sources = {"index.html": '<button data-price="70">Tea</button>', "cart.js": script}
+    assert bool(checks.text_numbers(sources)) is reported

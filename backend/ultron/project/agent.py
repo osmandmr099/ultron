@@ -27,6 +27,8 @@ def listed(findings: list[dict]) -> str:
 
 def code_from(answer: str) -> str:
     match = FENCE.search(answer)
+    if not match and answer.lstrip().startswith("```"):
+        raise ProjectError("The answer of the model was cut off, so nothing was saved.")
     text = match.group(1) if match else answer
     return text.strip("\n") + "\n"
 
@@ -174,14 +176,14 @@ class ProjectAgent:
             f"Current file: {name}\n```\n{before}```"
         )
         after = code_from(await self.ask(EDIT.render(), message, client=client))
-        mistakes = self.mistakes(name, before, after, sources, guard)
+        mistakes = self.mistakes(name, before, after, sources, guard) + self.unsolved(name, after, sources, findings)
         if mistakes:
             notes = "\n".join(f"- {mistake}" for mistake in mistakes)
-            after = code_from(await self.ask(EDIT.render(), f"{message}\n\nYour last version added these mistakes. Avoid them:\n{notes}"))
+            after = code_from(await self.ask(EDIT.render(), f"{message}\n\nYour last version has these mistakes. Avoid them:\n{notes}"))
         if len(after) < len(before) * 0.5:
             raise ProjectError(f"The new version of {name} looked incomplete, so it was not saved.")
         if mistakes and self.newly_broken(name, after, sources):
-            raise ProjectError(f"The new version of {name} would break a link or an id, so it was not saved.")
+            raise ProjectError(f"The new version of {name} would break something ({self.newly_broken(name, after, sources)[0]['title']}), so it was not saved.")
         if guard and mistakes and name.endswith(".html") and changed_numbers(before, after):
             raise ProjectError(f"The new version of {name} would change numbers on the page ({changed_numbers(before, after)}), so it was not saved.")
         return before, after
@@ -193,6 +195,11 @@ class ProjectAgent:
         if name.endswith(".css"):
             found += [f"{word} is not a CSS property." for word in spelling.unknown_properties(after) - spelling.unknown_properties(before)]
         return found
+
+    def unsolved(self, name: str, after: str, sources: dict[str, str], findings: list[dict]) -> list[str]:
+        titles = {item["title"] for item in findings if item["source"] == "check"}
+        found = [item for item in checks.run(self.workspace, {**sources, name: after}) if item["file"] == name and item["title"] in titles]
+        return [f"line {item['line']}: {item['title']} (this problem is still there). {item['detail']}" for item in found]
 
     def newly_broken(self, name: str, after: str, sources: dict[str, str]) -> list[dict]:
         old = {item["title"] for item in checks.run(self.workspace, sources)}
@@ -255,7 +262,7 @@ class ProjectAgent:
                     if name not in changed:
                         changed.append(name)
                     yield {"type": "change", "file": name, "before": before, "after": after}
-                    self.drop(findings)
+                    self.drop([item for item in findings if item["source"] != "check" or await self.is_done(name, item)])
                     already += await self.refresh(name, before, after)
                     state = "done"
                 else:

@@ -7,7 +7,7 @@
         "Contact page is missing": true,
         "Photo has no alternative text": true,
         "Misspelled button class": true,
-        "Price is added as text": false,
+        "Price is added as text": true,
         "Loop runs one time too many": true,
         "Wrong list id": true,
         "Misspelled textContent": true,
@@ -47,8 +47,8 @@
         "Menu does not fit phones": false
       },
       "other": [],
-      "review_seconds": 52.46833559998777,
-      "fix_seconds": 106.62938470000518
+      "review_seconds": 42.162900299998,
+      "fix_seconds": 67.4982072999992
     }
   ],
   "reading-list": [
@@ -90,8 +90,8 @@
         "Invalid color value": true
       },
       "other": [],
-      "review_seconds": 35.429656699998304,
-      "fix_seconds": 53.36627210001461
+      "review_seconds": 35.773817200009944,
+      "fix_seconds": 52.6033401999739
     }
   ],
   "club-page": [
@@ -135,30 +135,9 @@
         "Misspelled border": true,
         "Missing semicolon in hover": true
       },
-      "other": [
-        {
-          "line": 31,
-          "kind": "error",
-          "title": "String input not converted",
-          "detail": "Convert event.target.value to a number using Number() before calculation.",
-          "file": "club.js",
-          "source": "model",
-          "target": null,
-          "id": 27
-        },
-        {
-          "line": 12,
-          "kind": "error",
-          "title": "Parameter name mismatch",
-          "detail": "The fee function parameter 'seats' should be a number, not a string.",
-          "file": "club.js",
-          "source": "model",
-          "target": null,
-          "id": 29
-        }
-      ],
-      "review_seconds": 62.17090470000403,
-      "fix_seconds": 59.66631060000509
+      "other": [],
+      "review_seconds": 47.59766820000368,
+      "fix_seconds": 91.97416690000682
     }
   ]
 }

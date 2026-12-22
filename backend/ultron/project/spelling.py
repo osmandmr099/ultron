@@ -44,6 +44,14 @@ def misspelled(word: str, known: set[str]) -> str | None:
     return close[0] if close else None
 
 
+def one_edit(word: str, other: str) -> bool:
+    short, long = sorted((word, other), key=len)
+    start = next((index for index, char in enumerate(short) if char != long[index]), len(short))
+    if len(long) - len(short) > 1 or word == other or long[start].isdigit() or short[start:start + 1].isdigit():
+        return False
+    return short[start:] == long[start + 1:] or short[start + 1:] == long[start + 1:]
+
+
 def error(name: str, line: int, title: str, detail: str) -> dict:
     return {"file": name, "line": line, "kind": "error", "target": None, "title": title, "detail": detail}
 

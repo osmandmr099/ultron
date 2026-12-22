@@ -1,7 +1,7 @@
 import re
 from pathlib import PurePosixPath
 
-from . import spelling
+from . import spelling, structure
 from .workspace import Workspace
 
 REFERENCE = re.compile(r"""\b(?:href|src)\s*=\s*["']([^"'#?]+)""", re.IGNORECASE)
@@ -9,6 +9,10 @@ IDENTIFIER = re.compile(r"""\bid\s*=\s*["']([^"']+)""", re.IGNORECASE)
 CLASS = re.compile(r"""\bclass\s*=\s*["']([^"']+)""", re.IGNORECASE)
 STYLE_CLASS = re.compile(r"[.]([a-zA-Z][\w-]*)(?=[^;{}]*[{])")
 ID_LOOKUP = re.compile(r"""getElementById\(\s*["']([^"']+)|querySelector(?:All)?\(\s*["']#([\w-]+)""")
+
+CLASS_LOOKUP = re.compile(r"""querySelector(?:All)?\(\s*["'][^"']*\.([\w-]+)|(?:getElementsByClassName|classList\.\w+)\(\s*["']([\w-]+)""")
+NUMBER_DATA = re.compile(r"""\bdata-(\w+)\s*=\s*["']-?\d+(?:\.\d+)?["']""")
+DATA_LOOKUP = re.compile(r"\bdataset\.(\w+)")
 
 
 def local_target(page: str, link: str) -> str | None:
@@ -79,8 +83,41 @@ def page_basics(sources: dict[str, str]) -> list[dict]:
     return found
 
 
+def odd_classes(sources: dict[str, str]) -> list[dict]:
+    used = {word for name, text in sources.items() if name.endswith(".css") for word in STYLE_CLASS.findall(text)}
+    used |= {a or b for name, text in sources.items() if name.endswith((".js", ".ts", ".html")) for a, b in CLASS_LOOKUP.findall(text)}
+    found = []
+    for name in (name for name in sources if name.endswith(".html")):
+        for line, value in lines_with(CLASS, sources[name]):
+            for word in value.split():
+                close = [other for other in used if word not in used and other not in value.split() and spelling.one_edit(word, other)]
+                if close:
+                    found.append({
+                        "file": name, "line": line, "kind": "error", "target": None, "title": f"Class {word} is probably {close[0]}",
+                        "detail": f"No style or script uses the class {word}. Write {close[0]} here and keep the other lines.",
+                    })
+    return found
+
+
+def text_numbers(sources: dict[str, str]) -> list[dict]:
+    numeric = {name.lower() for page, text in sources.items() if page.endswith(".html") for name in NUMBER_DATA.findall(text)}
+    found = []
+    for name in (name for name in sources if name.endswith((".js", ".ts"))):
+        text = sources[name]
+        for line, value in lines_with(DATA_LOOKUP, text):
+            word = re.escape(value)
+            added = re.search(rf"\+=?\s*[\w.\[\]]*\b{word}\b", text)
+            converted = re.search(rf"\b(?:Number|parseFloat|parseInt)\([^)]*\b{word}\b|[=(,:]\s*\+\s*[\w.\[\]]*\b{word}\b", text)
+            if value.lower() in numeric and added and not converted:
+                found.append({
+                    "file": name, "line": line, "kind": "error", "target": None, "title": f"dataset.{value} is text, not a number",
+                    "detail": f"Values from data attributes are text, so adding them joins the digits. Write Number(...) around dataset.{value} on this line.",
+                })
+    return found
+
+
 def run(workspace: Workspace, sources: dict[str, str]) -> list[dict]:
-    return [{**item, "source": "check"} for item in missing_references(workspace, sources) + missing_ids(sources) + page_basics(sources) + spelling.run(sources)]
+    return [{**item, "source": "check"} for item in missing_references(workspace, sources) + missing_ids(sources) + odd_classes(sources) + text_numbers(sources) + structure.run(sources) + page_basics(sources) + spelling.run(sources)]
 
 
 def outline(sources: dict[str, str], others: list[str] = ()) -> str:

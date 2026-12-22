@@ -15,6 +15,7 @@ os.environ["ULTRON_DATA_DIR"] = tempfile.mkdtemp(prefix="ultron-eval-")
 
 from ultron.config import DEFAULT_SETTINGS
 from ultron.llm import OllamaClient
+from ultron.project import structure
 from ultron.project.agent import ProjectAgent
 from ultron.project.workspace import Workspace
 
@@ -87,7 +88,10 @@ def was_found(issue: tuple, findings: list[dict]) -> bool:
 
 def was_fixed(issue: tuple, workspace: Workspace) -> bool:
     _, name, _, _, check = issue
-    return workspace.exists(check) if isinstance(check, str) else check(workspace.read(name))
+    if isinstance(check, str):
+        return workspace.exists(check)
+    text = workspace.read(name)
+    return not structure.problem(name, text) and check(text)
 
 
 async def run(project: str, verbose: bool) -> dict:
