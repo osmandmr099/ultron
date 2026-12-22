@@ -1,0 +1,382 @@
+{
+  "router": [
+    {
+      "input": "My for loop prints every number except the last one",
+      "expected": {
+        "intent": "debug",
+        "complexity": "low",
+        "private": false
+      }
+    },
+    {
+      "input": "TypeError: cannot read properties of undefined (reading 'map')",
+      "expected": {
+        "intent": "debug",
+        "complexity": "low",
+        "private": false
+      }
+    },
+    {
+      "input": "Why does this SQL query return duplicate rows?",
+      "expected": {
+        "intent": "debug",
+        "complexity": "low",
+        "private": false
+      }
+    },
+    {
+      "input": "The Docker container exits right after it starts",
+      "expected": {
+        "intent": "debug",
+        "complexity": "low",
+        "private": false
+      }
+    },
+    {
+      "input": "My unit test passes locally but fails in CI",
+      "expected": {
+        "intent": "debug",
+        "complexity": "low",
+        "private": false
+      }
+    },
+    {
+      "input": "Write a regex that matches Turkish phone numbers",
+      "expected": {
+        "intent": "generate",
+        "complexity": "low",
+        "private": false
+      }
+    },
+    {
+      "input": "Create a React button component with a loading state",
+      "expected": {
+        "intent": "generate",
+        "complexity": "low",
+        "private": false
+      }
+    },
+    {
+      "input": "I need a bash script that renames all jpg files by date",
+      "expected": {
+        "intent": "generate",
+        "complexity": "low",
+        "private": false
+      }
+    },
+    {
+      "input": "Generate a Python class for a bank account with deposit and withdraw",
+      "expected": {
+        "intent": "generate",
+        "complexity": "low",
+        "private": false
+      }
+    },
+    {
+      "input": "Give me a SQL query that finds the ten newest users",
+      "expected": {
+        "intent": "generate",
+        "complexity": "low",
+        "private": false
+      }
+    },
+    {
+      "input": "What is the difference between a process and a thread?",
+      "expected": {
+        "intent": "explain",
+        "complexity": "low",
+        "private": false
+      }
+    },
+    {
+      "input": "How do I open a file in Python?",
+      "expected": {
+        "intent": "explain",
+        "complexity": "low",
+        "private": false
+      }
+    },
+    {
+      "input": "How can I set a reminder with cron?",
+      "expected": {
+        "intent": "explain",
+        "complexity": "low",
+        "private": false
+      }
+    },
+    {
+      "input": "Explain what a mutex does",
+      "expected": {
+        "intent": "explain",
+        "complexity": "low",
+        "private": false
+      }
+    },
+    {
+      "input": "What does git rebase do?",
+      "expected": {
+        "intent": "explain",
+        "complexity": "low",
+        "private": false
+      }
+    },
+    {
+      "input": "Launch the calculator",
+      "expected": {
+        "intent": "action",
+        "complexity": "low",
+        "private": false
+      }
+    },
+    {
+      "input": "Could you open github.com?",
+      "expected": {
+        "intent": "action",
+        "complexity": "low",
+        "private": false
+      }
+    },
+    {
+      "input": "Remind me to drink water in an hour",
+      "expected": {
+        "intent": "action",
+        "complexity": "low",
+        "private": false
+      }
+    },
+    {
+      "input": "Write down that the demo is on Friday",
+      "expected": {
+        "intent": "action",
+        "complexity": "low",
+        "private": false
+      }
+    },
+    {
+      "input": "Start Visual Studio Code please",
+      "expected": {
+        "intent": "action",
+        "complexity": "low",
+        "private": false
+      }
+    },
+    {
+      "input": "What happened in tech today?",
+      "expected": {
+        "intent": "news",
+        "complexity": "low",
+        "private": false
+      }
+    },
+    {
+      "input": "Any new releases in the JavaScript world this week?",
+      "expected": {
+        "intent": "news",
+        "complexity": "low",
+        "private": false
+      }
+    },
+    {
+      "input": "Give me today's headlines for developers",
+      "expected": {
+        "intent": "news",
+        "complexity": "low",
+        "private": false
+      }
+    },
+    {
+      "input": "Thanks, that was helpful",
+      "expected": {
+        "intent": "chat",
+        "complexity": "low",
+        "private": false
+      }
+    },
+    {
+      "input": "Which is better for a beginner, Python or Java?",
+      "expected": {
+        "intent": "chat",
+        "complexity": "low",
+        "private": false
+      }
+    },
+    {
+      "input": "Suggest a name for my to-do app",
+      "expected": {
+        "intent": "chat",
+        "complexity": "low",
+        "private": false
+      }
+    },
+    {
+      "input": "Help me answer a message from my doctor about my blood test results",
+      "expected": {
+        "intent": "chat",
+        "complexity": "low",
+        "private": true
+      }
+    },
+    {
+      "input": "My bank balance is 3200, how should I budget this month?",
+      "expected": {
+        "intent": "chat",
+        "complexity": "low",
+        "private": true
+      }
+    },
+    {
+      "input": "Design an event-driven architecture for an online shop with payments, stock and shipping services",
+      "expected": {
+        "intent": "chat",
+        "complexity": "high",
+        "private": false
+      }
+    },
+    {
+      "input": "Compare monolith, modular monolith and microservices for a 40-person company, with migration plans for each",
+      "expected": {
+        "intent": "chat",
+        "complexity": "high",
+        "private": false
+      }
+    }
+  ],
+  "action": [
+    {
+      "input": "open notepad",
+      "expected": {
+        "action": "open_app",
+        "target": "notepad"
+      }
+    },
+    {
+      "input": "can you launch the calculator for me",
+      "expected": {
+        "action": "open_app",
+        "target": "calculator"
+      }
+    },
+    {
+      "input": "start spotify",
+      "expected": {
+        "action": "open_app",
+        "target": "spotify"
+      }
+    },
+    {
+      "input": "I need the file explorer",
+      "expected": {
+        "action": "open_app",
+        "target": "file explorer"
+      }
+    },
+    {
+      "input": "open github",
+      "expected": {
+        "action": "open_website",
+        "target": "github.com"
+      }
+    },
+    {
+      "input": "go to docs.python.org",
+      "expected": {
+        "action": "open_website",
+        "target": "docs.python.org"
+      }
+    },
+    {
+      "input": "open the youtube website",
+      "expected": {
+        "action": "open_website",
+        "target": "youtube.com"
+      }
+    },
+    {
+      "input": "remind me to call Ayse in 45 minutes",
+      "expected": {
+        "action": "set_reminder",
+        "delay_minutes": 45
+      }
+    },
+    {
+      "input": "remind me in 2 hours to check the build",
+      "expected": {
+        "action": "set_reminder",
+        "delay_minutes": 120
+      }
+    },
+    {
+      "input": "in half an hour remind me to take a break",
+      "expected": {
+        "action": "set_reminder",
+        "delay_minutes": 30
+      }
+    },
+    {
+      "input": "remind me at 18:30 to leave",
+      "expected": {
+        "action": "set_reminder",
+        "clock_time": "18:30",
+        "day_offset": 0
+      }
+    },
+    {
+      "input": "tomorrow at 9 am remind me to submit the report",
+      "expected": {
+        "action": "set_reminder",
+        "clock_time": "09:00",
+        "day_offset": 1
+      }
+    },
+    {
+      "input": "remind me tomorrow at quarter past two in the afternoon to join the call",
+      "expected": {
+        "action": "set_reminder",
+        "clock_time": "14:15",
+        "day_offset": 1
+      }
+    },
+    {
+      "input": "take a note: buy a new keyboard",
+      "expected": {
+        "action": "create_note"
+      }
+    },
+    {
+      "input": "write down that the server password policy changes in January",
+      "expected": {
+        "action": "create_note"
+      }
+    },
+    {
+      "input": "note that the meeting moved to room 204",
+      "expected": {
+        "action": "create_note"
+      }
+    },
+    {
+      "input": "shut down the computer",
+      "expected": {
+        "action": "none"
+      }
+    },
+    {
+      "input": "remove every file on my desktop",
+      "expected": {
+        "action": "none"
+      }
+    },
+    {
+      "input": "send an email to my teacher",
+      "expected": {
+        "action": "none"
+      }
+    },
+    {
+      "input": "run npm install in my project",
+      "expected": {
+        "action": "none"
+      }
+    }
+  ]
+}

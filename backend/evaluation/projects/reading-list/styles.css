@@ -1,0 +1,15 @@
+body {
+  max-width: 640px;
+  margin: 40px auto;
+  font-family: system-ui, sans-serif;
+  colour: #222;
+}
+
+li {
+  padding: 8px;
+  cursor: pointer;
+}
+
+li:hover {
+  background: #eeeee
+}

@@ -1,0 +1,164 @@
+{
+  "kahve-duragi": [
+    {
+      "found": {
+        "Wrong stylesheet name": true,
+        "No viewport on the home page": true,
+        "Contact page is missing": true,
+        "Photo has no alternative text": true,
+        "Misspelled button class": true,
+        "Price is added as text": false,
+        "Loop runs one time too many": true,
+        "Wrong list id": true,
+        "Misspelled textContent": true,
+        "Clear function is empty": true,
+        "Missing semicolon": false,
+        "Misspelled background": true,
+        "Menu does not fit phones": false
+      },
+      "found_after_fixing": {
+        "Wrong stylesheet name": true,
+        "No viewport on the home page": true,
+        "Contact page is missing": true,
+        "Photo has no alternative text": true,
+        "Misspelled button class": true,
+        "Price is added as text": true,
+        "Loop runs one time too many": true,
+        "Wrong list id": true,
+        "Misspelled textContent": true,
+        "Clear function is empty": true,
+        "Missing semicolon": false,
+        "Misspelled background": true,
+        "Menu does not fit phones": false
+      },
+      "fixed": {
+        "Wrong stylesheet name": true,
+        "No viewport on the home page": true,
+        "Contact page is missing": true,
+        "Photo has no alternative text": true,
+        "Misspelled button class": true,
+        "Price is added as text": true,
+        "Loop runs one time too many": true,
+        "Wrong list id": true,
+        "Misspelled textContent": true,
+        "Clear function is empty": true,
+        "Missing semicolon": true,
+        "Misspelled background": true,
+        "Menu does not fit phones": false
+      },
+      "other": [],
+      "review_seconds": 52.46833559998777,
+      "fix_seconds": 106.62938470000518
+    }
+  ],
+  "reading-list": [
+    {
+      "found": {
+        "Misspelled button tag": true,
+        "About page is missing": true,
+        "Wrong script name": true,
+        "Assignment instead of comparison": true,
+        "Sum has no start value": false,
+        "Remove function is empty": true,
+        "Misspelled title": true,
+        "Form reloads the page": false,
+        "Misspelled color": true,
+        "Invalid color value": true
+      },
+      "found_after_fixing": {
+        "Misspelled button tag": true,
+        "About page is missing": true,
+        "Wrong script name": true,
+        "Assignment instead of comparison": true,
+        "Sum has no start value": false,
+        "Remove function is empty": true,
+        "Misspelled title": true,
+        "Form reloads the page": false,
+        "Misspelled color": true,
+        "Invalid color value": true
+      },
+      "fixed": {
+        "Misspelled button tag": true,
+        "About page is missing": true,
+        "Wrong script name": true,
+        "Assignment instead of comparison": true,
+        "Sum has no start value": false,
+        "Remove function is empty": true,
+        "Misspelled title": true,
+        "Form reloads the page": false,
+        "Misspelled color": true,
+        "Invalid color value": true
+      },
+      "other": [],
+      "review_seconds": 35.429656699998304,
+      "fix_seconds": 53.36627210001461
+    }
+  ],
+  "club-page": [
+    {
+      "found": {
+        "Misspelled src attribute": true,
+        "Rules page is missing": true,
+        "Timer runs at once": true,
+        "Fee is not returned": true,
+        "Arrow instead of comparison": true,
+        "Missing await": true,
+        "Rows are never added": false,
+        "Misspelled value": true,
+        "Width has no unit": false,
+        "Misspelled border": true,
+        "Missing semicolon in hover": false
+      },
+      "found_after_fixing": {
+        "Misspelled src attribute": true,
+        "Rules page is missing": true,
+        "Timer runs at once": true,
+        "Fee is not returned": true,
+        "Arrow instead of comparison": true,
+        "Missing await": true,
+        "Rows are never added": true,
+        "Misspelled value": true,
+        "Width has no unit": false,
+        "Misspelled border": true,
+        "Missing semicolon in hover": false
+      },
+      "fixed": {
+        "Misspelled src attribute": true,
+        "Rules page is missing": true,
+        "Timer runs at once": true,
+        "Fee is not returned": true,
+        "Arrow instead of comparison": true,
+        "Missing await": true,
+        "Rows are never added": true,
+        "Misspelled value": true,
+        "Width has no unit": false,
+        "Misspelled border": true,
+        "Missing semicolon in hover": true
+      },
+      "other": [
+        {
+          "line": 31,
+          "kind": "error",
+          "title": "String input not converted",
+          "detail": "Convert event.target.value to a number using Number() before calculation.",
+          "file": "club.js",
+          "source": "model",
+          "target": null,
+          "id": 27
+        },
+        {
+          "line": 12,
+          "kind": "error",
+          "title": "Parameter name mismatch",
+          "detail": "The fee function parameter 'seats' should be a number, not a string.",
+          "file": "club.js",
+          "source": "model",
+          "target": null,
+          "id": 29
+        }
+      ],
+      "review_seconds": 62.17090470000403,
+      "fix_seconds": 59.66631060000509
+    }
+  ]
+}

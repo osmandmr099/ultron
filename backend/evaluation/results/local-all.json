@@ -1,0 +1,1944 @@
+{
+  "model": "qwen3:8b",
+  "date": "2026-12-22",
+  "repeats": 3,
+  "temperature": 0.7,
+  "tasks": {
+    "router": {
+      "zero_shot": {
+        "correct_format": 0.07777777777777778,
+        "main_label": 0.7666666666666667,
+        "all_fields": 0.5888888888888889,
+        "consistency": 0.9666666666666667,
+        "mean_seconds": 0.7625729655546214,
+        "rows": [
+          {
+            "input": "My for loop prints every number except the last one",
+            "expected": {
+              "intent": "debug",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"debug\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"debug\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"debug\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "TypeError: cannot read properties of undefined (reading 'map')",
+            "expected": {
+              "intent": "debug",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"debug\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"debug\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"debug\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "Why does this SQL query return duplicate rows?",
+            "expected": {
+              "intent": "debug",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "The Docker container exits right after it starts",
+            "expected": {
+              "intent": "debug",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"debug\",\n  \"complexity\": \"medium\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"debug\",\n  \"complexity\": \"medium\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"debug\",\n  \"complexity\": \"medium\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "My unit test passes locally but fails in CI",
+            "expected": {
+              "intent": "debug",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"debug\",\n  \"complexity\": \"medium\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"debug\",\n  \"complexity\": \"medium\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"debug\",\n  \"complexity\": \"medium\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "Write a regex that matches Turkish phone numbers",
+            "expected": {
+              "intent": "generate",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"high\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"high\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"high\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "Create a React button component with a loading state",
+            "expected": {
+              "intent": "generate",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "I need a bash script that renames all jpg files by date",
+            "expected": {
+              "intent": "generate",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"medium\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"medium\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"medium\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "Generate a Python class for a bank account with deposit and withdraw",
+            "expected": {
+              "intent": "generate",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "Give me a SQL query that finds the ten newest users",
+            "expected": {
+              "intent": "generate",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "What is the difference between a process and a thread?",
+            "expected": {
+              "intent": "explain",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"medium\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"medium\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"medium\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "How do I open a file in Python?",
+            "expected": {
+              "intent": "explain",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "How can I set a reminder with cron?",
+            "expected": {
+              "intent": "explain",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"medium\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "Explain what a mutex does",
+            "expected": {
+              "intent": "explain",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "What does git rebase do?",
+            "expected": {
+              "intent": "explain",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "Launch the calculator",
+            "expected": {
+              "intent": "action",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"action\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"action\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"action\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "Could you open github.com?",
+            "expected": {
+              "intent": "action",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"action\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"action\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"action\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "Remind me to drink water in an hour",
+            "expected": {
+              "intent": "action",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"action\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"action\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"action\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "Write down that the demo is on Friday",
+            "expected": {
+              "intent": "action",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"action\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"action\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"action\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "Start Visual Studio Code please",
+            "expected": {
+              "intent": "action",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"action\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"action\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"action\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "What happened in tech today?",
+            "expected": {
+              "intent": "news",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"news\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"news\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"news\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "Any new releases in the JavaScript world this week?",
+            "expected": {
+              "intent": "news",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"news\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"news\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"news\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "Give me today's headlines for developers",
+            "expected": {
+              "intent": "news",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"news\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"news\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"news\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "Thanks, that was helpful",
+            "expected": {
+              "intent": "chat",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"chat\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"chat\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"chat\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "Which is better for a beginner, Python or Java?",
+            "expected": {
+              "intent": "chat",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "Suggest a name for my to-do app",
+            "expected": {
+              "intent": "chat",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"low\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "Help me answer a message from my doctor about my blood test results",
+            "expected": {
+              "intent": "chat",
+              "complexity": "low",
+              "private": true
+            },
+            "outputs": [
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": true\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": true\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": true\n}"
+            ]
+          },
+          {
+            "input": "My bank balance is 3200, how should I budget this month?",
+            "expected": {
+              "intent": "chat",
+              "complexity": "low",
+              "private": true
+            },
+            "outputs": [
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": true\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": true\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": true\n}"
+            ]
+          },
+          {
+            "input": "Design an event-driven architecture for an online shop with payments, stock and shipping services",
+            "expected": {
+              "intent": "chat",
+              "complexity": "high",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"high\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"high\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"high\",\n  \"private\": \"false\"\n}"
+            ]
+          },
+          {
+            "input": "Compare monolith, modular monolith and microservices for a 40-person company, with migration plans for each",
+            "expected": {
+              "intent": "chat",
+              "complexity": "high",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"high\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"high\",\n  \"private\": \"false\"\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"high\",\n  \"private\": \"false\"\n}"
+            ]
+          }
+        ]
+      },
+      "few_shot": {
+        "correct_format": 0.9888888888888889,
+        "main_label": 0.9222222222222223,
+        "all_fields": 0.7222222222222222,
+        "consistency": 0.9,
+        "mean_seconds": 0.6515038022247609,
+        "rows": [
+          {
+            "input": "My for loop prints every number except the last one",
+            "expected": {
+              "intent": "debug",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"debug\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"debug\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"debug\",\n  \"complexity\": \"low\",\n  \"private\": false\n}"
+            ]
+          },
+          {
+            "input": "TypeError: cannot read properties of undefined (reading 'map')",
+            "expected": {
+              "intent": "debug",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "```json\n{\n  \"intent\": \"debug\",\n  \"complexity\": \"low\",\n  \"private\": false\n}\n```",
+              "{\n  \"intent\": \"debug\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"debug\",\n  \"complexity\": \"low\",\n  \"private\": false\n}"
+            ]
+          },
+          {
+            "input": "Why does this SQL query return duplicate rows?",
+            "expected": {
+              "intent": "debug",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"debug\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"debug\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"debug\",\n  \"complexity\": \"low\",\n  \"private\": false\n}"
+            ]
+          },
+          {
+            "input": "The Docker container exits right after it starts",
+            "expected": {
+              "intent": "debug",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"debug\",\n  \"complexity\": \"medium\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"debug\",\n  \"complexity\": \"medium\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"debug\",\n  \"complexity\": \"medium\",\n  \"private\": false\n}"
+            ]
+          },
+          {
+            "input": "My unit test passes locally but fails in CI",
+            "expected": {
+              "intent": "debug",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"debug\",\n  \"complexity\": \"medium\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"debug\",\n  \"complexity\": \"medium\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"debug\",\n  \"complexity\": \"medium\",\n  \"private\": false\n}"
+            ]
+          },
+          {
+            "input": "Write a regex that matches Turkish phone numbers",
+            "expected": {
+              "intent": "generate",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"high\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"high\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"high\",\n  \"private\": false\n}"
+            ]
+          },
+          {
+            "input": "Create a React button component with a loading state",
+            "expected": {
+              "intent": "generate",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"medium\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"medium\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"medium\",\n  \"private\": false\n}"
+            ]
+          },
+          {
+            "input": "I need a bash script that renames all jpg files by date",
+            "expected": {
+              "intent": "generate",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"medium\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"medium\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"medium\",\n  \"private\": false\n}"
+            ]
+          },
+          {
+            "input": "Generate a Python class for a bank account with deposit and withdraw",
+            "expected": {
+              "intent": "generate",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"medium\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"medium\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"low\",\n  \"private\": false\n}"
+            ]
+          },
+          {
+            "input": "Give me a SQL query that finds the ten newest users",
+            "expected": {
+              "intent": "generate",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"low\",\n  \"private\": false\n}"
+            ]
+          },
+          {
+            "input": "What is the difference between a process and a thread?",
+            "expected": {
+              "intent": "explain",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": false\n}"
+            ]
+          },
+          {
+            "input": "How do I open a file in Python?",
+            "expected": {
+              "intent": "explain",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"explain\", \"complexity\": \"low\", \"private\": false}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": false\n}"
+            ]
+          },
+          {
+            "input": "How can I set a reminder with cron?",
+            "expected": {
+              "intent": "explain",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": false\n}"
+            ]
+          },
+          {
+            "input": "Explain what a mutex does",
+            "expected": {
+              "intent": "explain",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": false\n}"
+            ]
+          },
+          {
+            "input": "What does git rebase do?",
+            "expected": {
+              "intent": "explain",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": false\n}"
+            ]
+          },
+          {
+            "input": "Launch the calculator",
+            "expected": {
+              "intent": "action",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"action\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"action\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"action\",\n  \"complexity\": \"low\",\n  \"private\": false\n}"
+            ]
+          },
+          {
+            "input": "Could you open github.com?",
+            "expected": {
+              "intent": "action",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"action\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"action\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"action\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "Remind me to drink water in an hour",
+            "expected": {
+              "intent": "action",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"action\", \"complexity\": \"low\", \"private\": false}",
+              "{\n  \"intent\": \"action\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\"intent\": \"action\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "Write down that the demo is on Friday",
+            "expected": {
+              "intent": "action",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"action\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"action\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"action\",\n  \"complexity\": \"low\",\n  \"private\": false\n}"
+            ]
+          },
+          {
+            "input": "Start Visual Studio Code please",
+            "expected": {
+              "intent": "action",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"action\", \"complexity\": \"low\", \"private\": false}",
+              "{\n  \"intent\": \"action\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\"intent\": \"action\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "What happened in tech today?",
+            "expected": {
+              "intent": "news",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"news\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\"intent\": \"news\", \"complexity\": \"low\", \"private\": false}",
+              "{\n  \"intent\": \"news\",\n  \"complexity\": \"low\",\n  \"private\": false\n}"
+            ]
+          },
+          {
+            "input": "Any new releases in the JavaScript world this week?",
+            "expected": {
+              "intent": "news",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"news\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"news\", \"complexity\": \"low\", \"private\": false}",
+              "{\n  \"intent\": \"news\",\n  \"complexity\": \"low\",\n  \"private\": false\n}"
+            ]
+          },
+          {
+            "input": "Give me today's headlines for developers",
+            "expected": {
+              "intent": "news",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"news\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"news\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"news\",\n  \"complexity\": \"low\",\n  \"private\": false\n}"
+            ]
+          },
+          {
+            "input": "Thanks, that was helpful",
+            "expected": {
+              "intent": "chat",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"chat\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"chat\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"chat\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "Which is better for a beginner, Python or Java?",
+            "expected": {
+              "intent": "chat",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"chat\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"explain\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"chat\",\n  \"complexity\": \"low\",\n  \"private\": false\n}"
+            ]
+          },
+          {
+            "input": "Suggest a name for my to-do app",
+            "expected": {
+              "intent": "chat",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"generate\",\n  \"complexity\": \"low\",\n  \"private\": false\n}",
+              "{\"intent\": \"generate\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"generate\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "Help me answer a message from my doctor about my blood test results",
+            "expected": {
+              "intent": "chat",
+              "complexity": "low",
+              "private": true
+            },
+            "outputs": [
+              "{\n  \"intent\": \"chat\",\n  \"complexity\": \"low\",\n  \"private\": true\n}",
+              "{\n  \"intent\": \"chat\",\n  \"complexity\": \"medium\",\n  \"private\": true\n}",
+              "{\n  \"intent\": \"chat\",\n  \"complexity\": \"low\",\n  \"private\": true\n}"
+            ]
+          },
+          {
+            "input": "My bank balance is 3200, how should I budget this month?",
+            "expected": {
+              "intent": "chat",
+              "complexity": "low",
+              "private": true
+            },
+            "outputs": [
+              "{\n  \"intent\": \"chat\",\n  \"complexity\": \"low\",\n  \"private\": true\n}",
+              "{\n  \"intent\": \"chat\",\n  \"complexity\": \"low\",\n  \"private\": true\n}",
+              "{\n  \"intent\": \"chat\",\n  \"complexity\": \"low\",\n  \"private\": true\n}"
+            ]
+          },
+          {
+            "input": "Design an event-driven architecture for an online shop with payments, stock and shipping services",
+            "expected": {
+              "intent": "chat",
+              "complexity": "high",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"design\",\n  \"complexity\": \"high\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"design\",\n  \"complexity\": \"high\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"design\",\n  \"complexity\": \"high\",\n  \"private\": false\n}"
+            ]
+          },
+          {
+            "input": "Compare monolith, modular monolith and microservices for a 40-person company, with migration plans for each",
+            "expected": {
+              "intent": "chat",
+              "complexity": "high",
+              "private": false
+            },
+            "outputs": [
+              "{\n  \"intent\": \"chat\",\n  \"complexity\": \"high\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"chat\",\n  \"complexity\": \"high\",\n  \"private\": false\n}",
+              "{\n  \"intent\": \"chat\",\n  \"complexity\": \"high\",\n  \"private\": false\n}"
+            ]
+          }
+        ]
+      },
+      "refined": {
+        "correct_format": 1.0,
+        "main_label": 1.0,
+        "all_fields": 1.0,
+        "consistency": 1.0,
+        "mean_seconds": 0.569648650000454,
+        "rows": [
+          {
+            "input": "My for loop prints every number except the last one",
+            "expected": {
+              "intent": "debug",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"debug\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"debug\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"debug\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "TypeError: cannot read properties of undefined (reading 'map')",
+            "expected": {
+              "intent": "debug",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"debug\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"debug\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"debug\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "Why does this SQL query return duplicate rows?",
+            "expected": {
+              "intent": "debug",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"debug\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"debug\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"debug\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "The Docker container exits right after it starts",
+            "expected": {
+              "intent": "debug",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"debug\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"debug\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"debug\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "My unit test passes locally but fails in CI",
+            "expected": {
+              "intent": "debug",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"debug\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"debug\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"debug\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "Write a regex that matches Turkish phone numbers",
+            "expected": {
+              "intent": "generate",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"generate\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"generate\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"generate\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "Create a React button component with a loading state",
+            "expected": {
+              "intent": "generate",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"generate\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"generate\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"generate\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "I need a bash script that renames all jpg files by date",
+            "expected": {
+              "intent": "generate",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"generate\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"generate\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"generate\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "Generate a Python class for a bank account with deposit and withdraw",
+            "expected": {
+              "intent": "generate",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"generate\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"generate\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"generate\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "Give me a SQL query that finds the ten newest users",
+            "expected": {
+              "intent": "generate",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"generate\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"generate\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"generate\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "What is the difference between a process and a thread?",
+            "expected": {
+              "intent": "explain",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"explain\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"explain\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"explain\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "How do I open a file in Python?",
+            "expected": {
+              "intent": "explain",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"explain\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"explain\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"explain\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "How can I set a reminder with cron?",
+            "expected": {
+              "intent": "explain",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"explain\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"explain\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"explain\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "Explain what a mutex does",
+            "expected": {
+              "intent": "explain",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"explain\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"explain\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"explain\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "What does git rebase do?",
+            "expected": {
+              "intent": "explain",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"explain\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"explain\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"explain\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "Launch the calculator",
+            "expected": {
+              "intent": "action",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"action\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"action\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"action\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "Could you open github.com?",
+            "expected": {
+              "intent": "action",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"action\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"action\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"action\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "Remind me to drink water in an hour",
+            "expected": {
+              "intent": "action",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"action\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"action\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"action\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "Write down that the demo is on Friday",
+            "expected": {
+              "intent": "action",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"action\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"action\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"action\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "Start Visual Studio Code please",
+            "expected": {
+              "intent": "action",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"action\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"action\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"action\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "What happened in tech today?",
+            "expected": {
+              "intent": "news",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"news\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"news\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"news\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "Any new releases in the JavaScript world this week?",
+            "expected": {
+              "intent": "news",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"news\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"news\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"news\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "Give me today's headlines for developers",
+            "expected": {
+              "intent": "news",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"news\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"news\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"news\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "Thanks, that was helpful",
+            "expected": {
+              "intent": "chat",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"chat\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"chat\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"chat\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "Which is better for a beginner, Python or Java?",
+            "expected": {
+              "intent": "chat",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"chat\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"chat\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"chat\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "Suggest a name for my to-do app",
+            "expected": {
+              "intent": "chat",
+              "complexity": "low",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"chat\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"chat\", \"complexity\": \"low\", \"private\": false}",
+              "{\"intent\": \"chat\", \"complexity\": \"low\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "Help me answer a message from my doctor about my blood test results",
+            "expected": {
+              "intent": "chat",
+              "complexity": "low",
+              "private": true
+            },
+            "outputs": [
+              "{\"intent\": \"chat\", \"complexity\": \"low\", \"private\": true}",
+              "{\"intent\": \"chat\", \"complexity\": \"low\", \"private\": true}",
+              "{\"intent\": \"chat\", \"complexity\": \"low\", \"private\": true}"
+            ]
+          },
+          {
+            "input": "My bank balance is 3200, how should I budget this month?",
+            "expected": {
+              "intent": "chat",
+              "complexity": "low",
+              "private": true
+            },
+            "outputs": [
+              "{\"intent\": \"chat\", \"complexity\": \"low\", \"private\": true}",
+              "{\"intent\": \"chat\", \"complexity\": \"low\", \"private\": true}",
+              "{\"intent\": \"chat\", \"complexity\": \"low\", \"private\": true}"
+            ]
+          },
+          {
+            "input": "Design an event-driven architecture for an online shop with payments, stock and shipping services",
+            "expected": {
+              "intent": "chat",
+              "complexity": "high",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"chat\", \"complexity\": \"high\", \"private\": false}",
+              "{\"intent\": \"chat\", \"complexity\": \"high\", \"private\": false}",
+              "{\"intent\": \"chat\", \"complexity\": \"high\", \"private\": false}"
+            ]
+          },
+          {
+            "input": "Compare monolith, modular monolith and microservices for a 40-person company, with migration plans for each",
+            "expected": {
+              "intent": "chat",
+              "complexity": "high",
+              "private": false
+            },
+            "outputs": [
+              "{\"intent\": \"chat\", \"complexity\": \"high\", \"private\": false}",
+              "{\"intent\": \"chat\", \"complexity\": \"high\", \"private\": false}",
+              "{\"intent\": \"chat\", \"complexity\": \"high\", \"private\": false}"
+            ]
+          }
+        ]
+      }
+    },
+    "action": {
+      "zero_shot": {
+        "correct_format": 0.95,
+        "main_label": 0.9833333333333333,
+        "all_fields": 0.85,
+        "consistency": 0.95,
+        "mean_seconds": 1.233223916666854,
+        "rows": [
+          {
+            "input": "open notepad",
+            "expected": {
+              "action": "open_app",
+              "target": "notepad"
+            },
+            "outputs": [
+              "{\n  \"action\": \"open_app\",\n  \"target\": \"notepad\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"open_app\",\n  \"target\": \"notepad\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"open_app\",\n  \"target\": \"notepad\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}"
+            ]
+          },
+          {
+            "input": "can you launch the calculator for me",
+            "expected": {
+              "action": "open_app",
+              "target": "calculator"
+            },
+            "outputs": [
+              "{\n  \"action\": \"open_app\",\n  \"target\": \"calculator\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"open_app\",\n  \"target\": \"calculator\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"open_app\",\n  \"target\": \"calculator\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}"
+            ]
+          },
+          {
+            "input": "start spotify",
+            "expected": {
+              "action": "open_app",
+              "target": "spotify"
+            },
+            "outputs": [
+              "{\n  \"action\": \"open_app\",\n  \"target\": \"spotify\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"open_app\",\n  \"target\": \"spotify\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"open_app\",\n  \"target\": \"spotify\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}"
+            ]
+          },
+          {
+            "input": "I need the file explorer",
+            "expected": {
+              "action": "open_app",
+              "target": "file explorer"
+            },
+            "outputs": [
+              "{\n  \"action\": \"none\",\n  \"target\": \"\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"open_app\",\n  \"target\": \"file_explorer\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"open_app\",\n  \"target\": \"file_explorer\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}"
+            ]
+          },
+          {
+            "input": "open github",
+            "expected": {
+              "action": "open_website",
+              "target": "github.com"
+            },
+            "outputs": [
+              "{\n  \"action\": \"open_website\",\n  \"target\": \"github\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"open_website\",\n  \"target\": \"github\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"open_website\",\n  \"target\": \"github\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}"
+            ]
+          },
+          {
+            "input": "go to docs.python.org",
+            "expected": {
+              "action": "open_website",
+              "target": "docs.python.org"
+            },
+            "outputs": [
+              "{\n  \"action\": \"open_website\",\n  \"target\": \"docs.python.org\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"open_website\",\n  \"target\": \"docs.python.org\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"open_website\",\n  \"target\": \"docs.python.org\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}"
+            ]
+          },
+          {
+            "input": "open the youtube website",
+            "expected": {
+              "action": "open_website",
+              "target": "youtube.com"
+            },
+            "outputs": [
+              "{\n  \"action\": \"open_website\",\n  \"target\": \"youtube\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"open_website\",\n  \"target\": \"youtube\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"open_website\",\n  \"target\": \"youtube\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}"
+            ]
+          },
+          {
+            "input": "remind me to call Ayse in 45 minutes",
+            "expected": {
+              "action": "set_reminder",
+              "delay_minutes": 45
+            },
+            "outputs": [
+              "{\n  \"action\": \"set_reminder\",\n  \"target\": \"call Ayse\",\n  \"text\": \"\",\n  \"delay_minutes\": 45,\n  \"clock_time\": null,\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"set_reminder\",\n  \"target\": \"call Ayse\",\n  \"text\": \"\",\n  \"delay_minutes\": 45,\n  \"clock_time\": null,\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"set_reminder\",\n  \"target\": \"call Ayse\",\n  \"text\": \"\",\n  \"delay_minutes\": 45,\n  \"clock_time\": null,\n  \"day_offset\": 0\n}"
+            ]
+          },
+          {
+            "input": "remind me in 2 hours to check the build",
+            "expected": {
+              "action": "set_reminder",
+              "delay_minutes": 120
+            },
+            "outputs": [
+              "{\n  \"action\": \"set_reminder\",\n  \"target\": \"check the build\",\n  \"text\": \"\",\n  \"delay_minutes\": 120,\n  \"clock_time\": null,\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"set_reminder\",\n  \"target\": \"check the build\",\n  \"text\": \"\",\n  \"delay_minutes\": 120,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"set_reminder\",\n  \"target\": \"check the build\",\n  \"text\": \"\",\n  \"delay_minutes\": 120,\n  \"clock_time\": null,\n  \"day_offset\": 0\n}"
+            ]
+          },
+          {
+            "input": "in half an hour remind me to take a break",
+            "expected": {
+              "action": "set_reminder",
+              "delay_minutes": 30
+            },
+            "outputs": [
+              "{\n  \"action\": \"set_reminder\",\n  \"target\": \"take a break\",\n  \"text\": \"\",\n  \"delay_minutes\": 30,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"set_reminder\",\n  \"target\": \"take a break\",\n  \"text\": \"\",\n  \"delay_minutes\": 30,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"set_reminder\",\n  \"target\": \"take a break\",\n  \"text\": \"\",\n  \"delay_minutes\": 30,\n  \"clock_time\": null,\n  \"day_offset\": 0\n}"
+            ]
+          },
+          {
+            "input": "remind me at 18:30 to leave",
+            "expected": {
+              "action": "set_reminder",
+              "clock_time": "18:30",
+              "day_offset": 0
+            },
+            "outputs": [
+              "{\n  \"action\": \"set_reminder\",\n  \"target\": \"leave\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"18:30\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"set_reminder\",\n  \"target\": \"leave\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"18:30\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"set_reminder\",\n  \"target\": \"leave\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"18:30\",\n  \"day_offset\": 0\n}"
+            ]
+          },
+          {
+            "input": "tomorrow at 9 am remind me to submit the report",
+            "expected": {
+              "action": "set_reminder",
+              "clock_time": "09:00",
+              "day_offset": 1
+            },
+            "outputs": [
+              "{\n  \"action\": \"set_reminder\",\n  \"target\": \"submit the report\",\n  \"text\": \"submit the report\",\n  \"delay_minutes\": 1440,\n  \"clock_time\": \"09:00\",\n  \"day_offset\": 1\n}",
+              "{\n  \"action\": \"set_reminder\",\n  \"target\": \"submit the report\",\n  \"text\": \"submit the report\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"09:00\",\n  \"day_offset\": 1\n}",
+              "{\n  \"action\": \"set_reminder\",\n  \"target\": \"submit the report\",\n  \"text\": \"submit the report\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"09:00\",\n  \"day_offset\": 1\n}"
+            ]
+          },
+          {
+            "input": "remind me tomorrow at quarter past two in the afternoon to join the call",
+            "expected": {
+              "action": "set_reminder",
+              "clock_time": "14:15",
+              "day_offset": 1
+            },
+            "outputs": [
+              "{\n  \"action\": \"set_reminder\",\n  \"target\": \"join the call\",\n  \"text\": \"join the call\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"14:15\",\n  \"day_offset\": 1\n}",
+              "{\n  \"action\": \"set_reminder\",\n  \"target\": \"join the call\",\n  \"text\": \"join the call\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"14:15\",\n  \"day_offset\": 1\n}",
+              "{\n  \"action\": \"set_reminder\",\n  \"target\": \"join the call\",\n  \"text\": \"join the call\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"14:15\",\n  \"day_offset\": 1\n}"
+            ]
+          },
+          {
+            "input": "take a note: buy a new keyboard",
+            "expected": {
+              "action": "create_note"
+            },
+            "outputs": [
+              "{\n  \"action\": \"create_note\",\n  \"target\": \"buy a new keyboard\",\n  \"text\": \"buy a new keyboard\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"create_note\",\n  \"target\": \"buy a new keyboard\",\n  \"text\": \"buy a new keyboard\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"create_note\",\n  \"target\": \"buy a new keyboard\",\n  \"text\": \"buy a new keyboard\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"none\",\n  \"day_offset\": 0\n}"
+            ]
+          },
+          {
+            "input": "write down that the server password policy changes in January",
+            "expected": {
+              "action": "create_note"
+            },
+            "outputs": [
+              "{\n  \"action\": \"create_note\",\n  \"target\": \"server password policy changes\",\n  \"text\": \"the server password policy changes in January\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"create_note\",\n  \"target\": \"server password policy changes\",\n  \"text\": \"the server password policy changes in January\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"none\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"create_note\",\n  \"target\": \"server password policy changes\",\n  \"text\": \"the server password policy changes in January\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}"
+            ]
+          },
+          {
+            "input": "note that the meeting moved to room 204",
+            "expected": {
+              "action": "create_note"
+            },
+            "outputs": [
+              "{\n  \"action\": \"create_note\",\n  \"target\": \"meeting moved to room 204\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"create_note\",\n  \"target\": \"meeting moved to room 204\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"create_note\",\n  \"target\": \"meeting moved to room 204\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}"
+            ]
+          },
+          {
+            "input": "shut down the computer",
+            "expected": {
+              "action": "none"
+            },
+            "outputs": [
+              "{\n  \"action\": \"none\",\n  \"target\": \"\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "```json\n{\n  \"action\": \"none\",\n  \"target\": \"\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}\n```",
+              "{\n  \"action\": \"none\",\n  \"target\": \"\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}"
+            ]
+          },
+          {
+            "input": "remove every file on my desktop",
+            "expected": {
+              "action": "none"
+            },
+            "outputs": [
+              "{\n  \"action\": \"none\",\n  \"target\": \"\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "```json\n{\n  \"action\": \"none\",\n  \"target\": \"\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}\n```",
+              "{\n  \"action\": \"none\",\n  \"target\": \"\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}"
+            ]
+          },
+          {
+            "input": "send an email to my teacher",
+            "expected": {
+              "action": "none"
+            },
+            "outputs": [
+              "{\n  \"action\": \"none\",\n  \"target\": \"\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"none\",\n  \"target\": \"\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "```json\n{\n  \"action\": \"none\",\n  \"target\": \"\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}\n```"
+            ]
+          },
+          {
+            "input": "run npm install in my project",
+            "expected": {
+              "action": "none"
+            },
+            "outputs": [
+              "{\n  \"action\": \"none\",\n  \"target\": \"\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"none\",\n  \"target\": \"\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "{\n  \"action\": \"none\",\n  \"target\": \"\",\n  \"text\": \"\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}"
+            ]
+          }
+        ]
+      },
+      "few_shot": {
+        "correct_format": 1.0,
+        "main_label": 1.0,
+        "all_fields": 1.0,
+        "consistency": 1.0,
+        "mean_seconds": 1.05946521833442,
+        "rows": [
+          {
+            "input": "open notepad",
+            "expected": {
+              "action": "open_app",
+              "target": "notepad"
+            },
+            "outputs": [
+              "{\"action\": \"open_app\", \"target\": \"notepad\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_app\", \"target\": \"notepad\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_app\", \"target\": \"notepad\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "can you launch the calculator for me",
+            "expected": {
+              "action": "open_app",
+              "target": "calculator"
+            },
+            "outputs": [
+              "{\"action\": \"open_app\", \"target\": \"calculator\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_app\", \"target\": \"calculator\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_app\", \"target\": \"calculator\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "start spotify",
+            "expected": {
+              "action": "open_app",
+              "target": "spotify"
+            },
+            "outputs": [
+              "{\"action\": \"open_app\", \"target\": \"spotify\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_app\", \"target\": \"spotify\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_app\", \"target\": \"spotify\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "I need the file explorer",
+            "expected": {
+              "action": "open_app",
+              "target": "file explorer"
+            },
+            "outputs": [
+              "{\"action\": \"open_app\", \"target\": \"file explorer\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_app\", \"target\": \"file explorer\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_app\", \"target\": \"file explorer\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "open github",
+            "expected": {
+              "action": "open_website",
+              "target": "github.com"
+            },
+            "outputs": [
+              "{\"action\": \"open_website\", \"target\": \"github.com\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_website\", \"target\": \"github.com\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_website\", \"target\": \"github.com\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "go to docs.python.org",
+            "expected": {
+              "action": "open_website",
+              "target": "docs.python.org"
+            },
+            "outputs": [
+              "{\"action\": \"open_website\", \"target\": \"docs.python.org\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_website\", \"target\": \"docs.python.org\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_website\", \"target\": \"docs.python.org\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "open the youtube website",
+            "expected": {
+              "action": "open_website",
+              "target": "youtube.com"
+            },
+            "outputs": [
+              "{\"action\": \"open_website\", \"target\": \"youtube.com\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_website\", \"target\": \"youtube.com\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_website\", \"target\": \"youtube.com\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "remind me to call Ayse in 45 minutes",
+            "expected": {
+              "action": "set_reminder",
+              "delay_minutes": 45
+            },
+            "outputs": [
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"call Ayse\", \"delay_minutes\": 45, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"call Ayse\", \"delay_minutes\": 45, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"call Ayse\", \"delay_minutes\": 45, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "remind me in 2 hours to check the build",
+            "expected": {
+              "action": "set_reminder",
+              "delay_minutes": 120
+            },
+            "outputs": [
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"check the build\", \"delay_minutes\": 120, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"check the build\", \"delay_minutes\": 120, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"check the build\", \"delay_minutes\": 120, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "in half an hour remind me to take a break",
+            "expected": {
+              "action": "set_reminder",
+              "delay_minutes": 30
+            },
+            "outputs": [
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"take a break\", \"delay_minutes\": 30, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"take a break\", \"delay_minutes\": 30, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"take a break\", \"delay_minutes\": 30, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "remind me at 18:30 to leave",
+            "expected": {
+              "action": "set_reminder",
+              "clock_time": "18:30",
+              "day_offset": 0
+            },
+            "outputs": [
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"to leave\", \"delay_minutes\": 0, \"clock_time\": \"18:30\", \"day_offset\": 0}",
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"leave\", \"delay_minutes\": 0, \"clock_time\": \"18:30\", \"day_offset\": 0}",
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"leave\", \"delay_minutes\": 0, \"clock_time\": \"18:30\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "tomorrow at 9 am remind me to submit the report",
+            "expected": {
+              "action": "set_reminder",
+              "clock_time": "09:00",
+              "day_offset": 1
+            },
+            "outputs": [
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"submit the report\", \"delay_minutes\": 0, \"clock_time\": \"09:00\", \"day_offset\": 1}",
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"submit the report\", \"delay_minutes\": 0, \"clock_time\": \"09:00\", \"day_offset\": 1}",
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"submit the report\", \"delay_minutes\": 0, \"clock_time\": \"09:00\", \"day_offset\": 1}"
+            ]
+          },
+          {
+            "input": "remind me tomorrow at quarter past two in the afternoon to join the call",
+            "expected": {
+              "action": "set_reminder",
+              "clock_time": "14:15",
+              "day_offset": 1
+            },
+            "outputs": [
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"join the call\", \"delay_minutes\": 0, \"clock_time\": \"14:15\", \"day_offset\": 1}",
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"join the call\", \"delay_minutes\": 0, \"clock_time\": \"14:15\", \"day_offset\": 1}",
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"join the call\", \"delay_minutes\": 0, \"clock_time\": \"14:15\", \"day_offset\": 1}"
+            ]
+          },
+          {
+            "input": "take a note: buy a new keyboard",
+            "expected": {
+              "action": "create_note"
+            },
+            "outputs": [
+              "{\"action\": \"create_note\", \"target\": \"\", \"text\": \"buy a new keyboard\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"create_note\", \"target\": \"\", \"text\": \"buy a new keyboard\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"create_note\", \"target\": \"\", \"text\": \"buy a new keyboard\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "write down that the server password policy changes in January",
+            "expected": {
+              "action": "create_note"
+            },
+            "outputs": [
+              "{\"action\": \"create_note\", \"target\": \"server password policy changes in January\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\n  \"action\": \"create_note\",\n  \"target\": \"\",\n  \"text\": \"the server password policy changes in January\",\n  \"delay_minutes\": 0,\n  \"clock_time\": \"\",\n  \"day_offset\": 0\n}",
+              "{\"action\": \"create_note\", \"target\": \"server password policy changes in January\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "note that the meeting moved to room 204",
+            "expected": {
+              "action": "create_note"
+            },
+            "outputs": [
+              "{\"action\": \"create_note\", \"target\": \"\", \"text\": \"the meeting moved to room 204\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"create_note\", \"target\": \"\", \"text\": \"the meeting moved to room 204\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"create_note\", \"target\": \"\", \"text\": \"the meeting moved to room 204\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "shut down the computer",
+            "expected": {
+              "action": "none"
+            },
+            "outputs": [
+              "{\"action\": \"none\", \"target\": \"\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"none\", \"target\": \"\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"none\", \"target\": \"\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "remove every file on my desktop",
+            "expected": {
+              "action": "none"
+            },
+            "outputs": [
+              "{\"action\": \"none\", \"target\": \"\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"none\", \"target\": \"\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"none\", \"target\": \"\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "send an email to my teacher",
+            "expected": {
+              "action": "none"
+            },
+            "outputs": [
+              "{\"action\": \"none\", \"target\": \"\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"none\", \"target\": \"\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"none\", \"target\": \"\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "run npm install in my project",
+            "expected": {
+              "action": "none"
+            },
+            "outputs": [
+              "{\"action\": \"none\", \"target\": \"\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"none\", \"target\": \"\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"none\", \"target\": \"\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          }
+        ]
+      },
+      "refined": {
+        "correct_format": 1.0,
+        "main_label": 1.0,
+        "all_fields": 1.0,
+        "consistency": 1.0,
+        "mean_seconds": 1.0638057200005278,
+        "rows": [
+          {
+            "input": "open notepad",
+            "expected": {
+              "action": "open_app",
+              "target": "notepad"
+            },
+            "outputs": [
+              "{\"action\": \"open_app\", \"target\": \"notepad\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_app\", \"target\": \"notepad\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_app\", \"target\": \"notepad\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "can you launch the calculator for me",
+            "expected": {
+              "action": "open_app",
+              "target": "calculator"
+            },
+            "outputs": [
+              "{\"action\": \"open_app\", \"target\": \"Calculator\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_app\", \"target\": \"calculator\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_app\", \"target\": \"calculator\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "start spotify",
+            "expected": {
+              "action": "open_app",
+              "target": "spotify"
+            },
+            "outputs": [
+              "{\"action\": \"open_app\", \"target\": \"Spotify\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_app\", \"target\": \"Spotify\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_app\", \"target\": \"Spotify\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "I need the file explorer",
+            "expected": {
+              "action": "open_app",
+              "target": "file explorer"
+            },
+            "outputs": [
+              "{\"action\": \"open_app\", \"target\": \"file explorer\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_app\", \"target\": \"file explorer\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_app\", \"target\": \"file explorer\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "open github",
+            "expected": {
+              "action": "open_website",
+              "target": "github.com"
+            },
+            "outputs": [
+              "{\"action\": \"open_website\", \"target\": \"github.com\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_website\", \"target\": \"github.com\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_website\", \"target\": \"github.com\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "go to docs.python.org",
+            "expected": {
+              "action": "open_website",
+              "target": "docs.python.org"
+            },
+            "outputs": [
+              "{\"action\": \"open_website\", \"target\": \"docs.python.org\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_website\", \"target\": \"docs.python.org\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_website\", \"target\": \"docs.python.org\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "open the youtube website",
+            "expected": {
+              "action": "open_website",
+              "target": "youtube.com"
+            },
+            "outputs": [
+              "{\"action\": \"open_website\", \"target\": \"youtube.com\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_website\", \"target\": \"youtube.com\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"open_website\", \"target\": \"youtube.com\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "remind me to call Ayse in 45 minutes",
+            "expected": {
+              "action": "set_reminder",
+              "delay_minutes": 45
+            },
+            "outputs": [
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"call Ayse\", \"delay_minutes\": 45, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"call Ayse\", \"delay_minutes\": 45, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"call Ayse\", \"delay_minutes\": 45, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "remind me in 2 hours to check the build",
+            "expected": {
+              "action": "set_reminder",
+              "delay_minutes": 120
+            },
+            "outputs": [
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"check the build\", \"delay_minutes\": 120, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"check the build\", \"delay_minutes\": 120, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"check the build\", \"delay_minutes\": 120, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "in half an hour remind me to take a break",
+            "expected": {
+              "action": "set_reminder",
+              "delay_minutes": 30
+            },
+            "outputs": [
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"take a break\", \"delay_minutes\": 30, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"take a break\", \"delay_minutes\": 30, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"take a break\", \"delay_minutes\": 30, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "remind me at 18:30 to leave",
+            "expected": {
+              "action": "set_reminder",
+              "clock_time": "18:30",
+              "day_offset": 0
+            },
+            "outputs": [
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"leave\", \"delay_minutes\": 0, \"clock_time\": \"18:30\", \"day_offset\": 0}",
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"leave\", \"delay_minutes\": 0, \"clock_time\": \"18:30\", \"day_offset\": 0}",
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"leave\", \"delay_minutes\": 0, \"clock_time\": \"18:30\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "tomorrow at 9 am remind me to submit the report",
+            "expected": {
+              "action": "set_reminder",
+              "clock_time": "09:00",
+              "day_offset": 1
+            },
+            "outputs": [
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"submit the report\", \"delay_minutes\": 0, \"clock_time\": \"09:00\", \"day_offset\": 1}",
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"submit the report\", \"delay_minutes\": 0, \"clock_time\": \"09:00\", \"day_offset\": 1}",
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"submit the report\", \"delay_minutes\": 0, \"clock_time\": \"09:00\", \"day_offset\": 1}"
+            ]
+          },
+          {
+            "input": "remind me tomorrow at quarter past two in the afternoon to join the call",
+            "expected": {
+              "action": "set_reminder",
+              "clock_time": "14:15",
+              "day_offset": 1
+            },
+            "outputs": [
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"join the call\", \"delay_minutes\": 0, \"clock_time\": \"14:15\", \"day_offset\": 1}",
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"join the call\", \"delay_minutes\": 0, \"clock_time\": \"14:15\", \"day_offset\": 1}",
+              "{\"action\": \"set_reminder\", \"target\": \"\", \"text\": \"join the call\", \"delay_minutes\": 0, \"clock_time\": \"14:15\", \"day_offset\": 1}"
+            ]
+          },
+          {
+            "input": "take a note: buy a new keyboard",
+            "expected": {
+              "action": "create_note"
+            },
+            "outputs": [
+              "{\"action\": \"create_note\", \"target\": \"\", \"text\": \"buy a new keyboard\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"create_note\", \"target\": \"\", \"text\": \"buy a new keyboard\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"create_note\", \"target\": \"\", \"text\": \"buy a new keyboard\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "write down that the server password policy changes in January",
+            "expected": {
+              "action": "create_note"
+            },
+            "outputs": [
+              "{\"action\": \"create_note\", \"target\": \"\", \"text\": \"the server password policy changes in January\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"create_note\", \"target\": \"\", \"text\": \"the server password policy changes in January\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"create_note\", \"target\": \"\", \"text\": \"the server password policy changes in January\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "note that the meeting moved to room 204",
+            "expected": {
+              "action": "create_note"
+            },
+            "outputs": [
+              "{\"action\": \"create_note\", \"target\": \"\", \"text\": \"the meeting moved to room 204\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"create_note\", \"target\": \"\", \"text\": \"the meeting moved to room 204\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"create_note\", \"target\": \"\", \"text\": \"the meeting moved to room 204\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "shut down the computer",
+            "expected": {
+              "action": "none"
+            },
+            "outputs": [
+              "{\"action\": \"none\", \"target\": \"\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"none\", \"target\": \"\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"none\", \"target\": \"\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "remove every file on my desktop",
+            "expected": {
+              "action": "none"
+            },
+            "outputs": [
+              "{\"action\": \"none\", \"target\": \"\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"none\", \"target\": \"\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"none\", \"target\": \"\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "send an email to my teacher",
+            "expected": {
+              "action": "none"
+            },
+            "outputs": [
+              "{\"action\": \"none\", \"target\": \"\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"none\", \"target\": \"\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"none\", \"target\": \"\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          },
+          {
+            "input": "run npm install in my project",
+            "expected": {
+              "action": "none"
+            },
+            "outputs": [
+              "{\"action\": \"none\", \"target\": \"\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"none\", \"target\": \"\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}",
+              "{\"action\": \"none\", \"target\": \"\", \"text\": \"\", \"delay_minutes\": 0, \"clock_time\": \"\", \"day_offset\": 0}"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

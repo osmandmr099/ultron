@@ -1,0 +1,221 @@
+@import 'tailwindcss';
+
+:root {
+  --canvas: #fcfcfb;
+  --rail: #f2f2ef;
+  --raised: #ffffff;
+  --hover: #e8e8e4;
+  --line: #dedfda;
+  --ink: #1b1d1f;
+  --soft: #5c6064;
+  --device: #96600a;
+  --cloud: #1f62bd;
+  --danger: #b3372f;
+  --code: #f4f4f1;
+  --syntax-key: #8a3fa8;
+  --syntax-text: #2d7042;
+  --syntax-number: #a4540c;
+  --syntax-name: #1f62bd;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --canvas: #15171a;
+  --rail: #0f1113;
+  --raised: #1e2125;
+  --hover: #272b30;
+  --line: #2f3439;
+  --ink: #eceded;
+  --soft: #a0a5aa;
+  --device: #e9ae4c;
+  --cloud: #82b5ff;
+  --danger: #f08a80;
+  --code: #101214;
+  --syntax-key: #d3a0ec;
+  --syntax-text: #93cfa2;
+  --syntax-number: #e9ae4c;
+  --syntax-name: #82b5ff;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-rail: var(--rail);
+  --color-raised: var(--raised);
+  --color-hover: var(--hover);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-device: var(--device);
+  --color-cloud: var(--cloud);
+  --color-danger: var(--danger);
+  --font-sans: 'Hanken Grotesk Variable', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', Consolas, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow: hidden;
+  user-select: none;
+}
+
+button:not(:disabled),
+select {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cloud);
+  outline-offset: 2px;
+}
+
+textarea:focus-visible {
+  outline: none;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--cloud) 32%, transparent);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border: 3px solid transparent;
+  border-radius: 8px;
+  background-clip: content-box;
+}
+
+.drag {
+  -webkit-app-region: drag;
+}
+
+.drag button {
+  -webkit-app-region: no-drag;
+}
+
+.selectable {
+  user-select: text;
+}
+
+.prose > * + * {
+  margin-top: 0.8em;
+}
+
+.prose h1,
+.prose h2,
+.prose h3 {
+  font-size: 1.12em;
+  font-weight: 650;
+  margin-top: 1.3em;
+}
+
+.prose ul {
+  list-style: disc;
+  padding-left: 1.4em;
+}
+
+.prose ol {
+  list-style: decimal;
+  padding-left: 1.5em;
+}
+
+.prose li + li {
+  margin-top: 0.3em;
+}
+
+.prose a {
+  color: var(--cloud);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose :not(pre) > code {
+  background: var(--hover);
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.87em;
+  padding: 0.12em 0.36em;
+}
+
+.prose table {
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+}
+
+.prose th,
+.prose td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.4em 1em 0.4em 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.hljs-keyword,
+.hljs-built_in,
+.hljs-literal {
+  color: var(--syntax-key);
+}
+
+.hljs-string,
+.hljs-regexp {
+  color: var(--syntax-text);
+}
+
+.hljs-number,
+.hljs-attr {
+  color: var(--syntax-number);
+}
+
+.hljs-title,
+.hljs-name {
+  color: var(--syntax-name);
+}
+
+.hljs-comment {
+  color: var(--soft);
+}
+
+.wave {
+  --level: 0;
+  align-items: center;
+  display: inline-flex;
+  gap: 3px;
+  height: 18px;
+}
+
+.wave i {
+  background: currentColor;
+  border-radius: 2px;
+  height: calc(4px + 14px * var(--level) * var(--share));
+  transition: height 80ms linear;
+  width: 3px;
+}
+
+.pulse {
+  animation: pulse 1.3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+}

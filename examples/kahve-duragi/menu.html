@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu | Kahve Duragi</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">Kahve Duragi</a>
+  </header>
+  <main>
+    <h1>Menu</h1>
+    <div class="menu">
+      <button class="add" data-name="Turkish coffee" data-price="70">Turkish coffee, 70 TL</button>
+      <button class="add" data-name="Latte" data-price="95">Latte, 95 TL</button>
+      <button class="ad" data-name="Filter coffee" data-price="85">Filter coffee, 85 TL</button>
+    </div>
+    <h2>Your order</h2>
+    <ul id="cart-items"></ul>
+    <p>Total: <strong id="cart-total">0 TL</strong></p>
+    <button id="clear-cart">Clear order</button>
+  </main>
+  <script src="js/cart.js"></script>
+</body>
+</html>

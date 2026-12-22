@@ -1,0 +1,17 @@
+body {
+  margin: 0 auto;
+  max-width: 700;
+  font-family: system-ui, sans-serif;
+}
+
+.join {
+  padding: 10px 18px;
+  color: #ffffff;
+  background: #24507a;
+  boder-radius: 8px;
+}
+
+.join:hover {
+  background: #1b3d5e
+  cursor: pointer;
+}
