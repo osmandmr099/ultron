@@ -49,9 +49,15 @@ jobs:
           $env:ULTRON_TOKEN = 'ci'
           $env:ULTRON_DATA_DIR = "$env:RUNNER_TEMP\ultron-data"
           $service = Get-ChildItem "$env:LOCALAPPDATA\Programs\Ultron" -Recurse -Filter ultron-backend.exe | Select-Object -First 1
-          Start-Process $service.FullName -WorkingDirectory $service.DirectoryName
-          $status = Invoke-RestMethod http://127.0.0.1:8799/status -Headers @{ 'X-Ultron-Token' = 'ci' } -MaximumRetryCount 30 -RetryIntervalSec 2
+          $process = Start-Process $service.FullName -WorkingDirectory $service.DirectoryName -PassThru -RedirectStandardOutput "$env:RUNNER_TEMP\out.log" -RedirectStandardError "$env:RUNNER_TEMP\err.log"
+          $status = $null
+          foreach ($try in 1..60) {
+            if ($process.HasExited) { throw "The service stopped with $($process.ExitCode)" }
+            try { $status = Invoke-RestMethod http://127.0.0.1:8799/status -Headers @{ 'X-Ultron-Token' = 'ci' }; break } catch { Start-Sleep 2 }
+          }
           $status | ConvertTo-Json
+          Stop-Process -Id $process.Id
+          Get-Content "$env:RUNNER_TEMP\err.log"
           if (-not $status.version) { throw 'The service did not answer' }
       - name: Add the installer to the release
         env:
