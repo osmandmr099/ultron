@@ -12,6 +12,7 @@ import type { Action, Message } from '../types'
 
 const YES = /^(yes|yeah|yep|sure|ok|okay|confirm|open it|do it|go ahead)\b/i
 const NO = /^(no|nope|cancel|stop|don.t)\b/i
+const isShort = (text: string) => text.trim().split(/\s+/).length <= 4
 
 export function VoiceWindow() {
   const t = useText()
@@ -39,8 +40,8 @@ export function VoiceWindow() {
 
   async function ask(text: string): Promise<Message | null> {
     setQuestion(text)
-    if (pending.current.length && YES.test(text)) return settle(true)
-    if (pending.current.length && NO.test(text)) return settle(false)
+    if (pending.current.length && isShort(text) && YES.test(text)) return settle(true)
+    if (pending.current.length && isShort(text) && NO.test(text)) return settle(false)
     pending.current = []
     const controller = new AbortController()
     abort.current = controller

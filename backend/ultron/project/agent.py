@@ -13,6 +13,8 @@ REVIEWED = (".html", ".css", ".js", ".mjs", ".ts", ".jsx", ".tsx", ".py", ".vue"
 PAGES = (".html", ".css", ".jsx", ".tsx", ".vue")
 SCRIPTS = (".js", ".mjs", ".ts", ".jsx", ".tsx", ".py", ".vue", ".php", ".java", ".cs", ".go", ".rs")
 FENCE = re.compile(r"```[^\n]*\n(.*?)\n?```", re.DOTALL)
+FENCE_LINE = re.compile(r"^[ \t]*```.*$", re.MULTILINE)
+CUT_OFF = "The answer of the model was cut off, so nothing was saved."
 WHOLE_PROJECT = 9000
 _ids = count(1)
 
@@ -25,10 +27,22 @@ def listed(findings: list[dict]) -> str:
     return "\n".join(f"- line {item['line']} ({item['kind']}): {item['title']}. {item['detail']}" for item in findings) or "- none"
 
 
-def code_from(answer: str) -> str:
+def document_from(answer: str) -> str:
+    fences = list(FENCE_LINE.finditer(answer))
+    wrapped = answer.lstrip().startswith("```") or fences and re.match(r"\s*```(?:markdown|md)\b", fences[0].group())
+    if not wrapped:
+        return answer.strip("\n") + "\n"
+    if len(fences) % 2:
+        raise ProjectError(CUT_OFF)
+    return answer[fences[0].end():fences[-1].start()].strip("\n") + "\n"
+
+
+def code_from(answer: str, has_fences: bool = False) -> str:
+    if has_fences:
+        return document_from(answer)
     match = FENCE.search(answer)
     if not match and answer.lstrip().startswith("```"):
-        raise ProjectError("The answer of the model was cut off, so nothing was saved.")
+        raise ProjectError(CUT_OFF)
     text = match.group(1) if match else answer
     return text.strip("\n") + "\n"
 
@@ -175,11 +189,12 @@ class ProjectAgent:
             f"Project outline:\n{self.outline(sources)}\n\nRequest: {instruction}\n\nProblems to solve in this file:\n{listed(findings)}\n\n"
             f"Current file: {name}\n```\n{before}```"
         )
-        after = code_from(await self.ask(EDIT.render(), message, client=client))
+        has_fences = name.endswith(".md") or "```" in before
+        after = code_from(await self.ask(EDIT.render(), message, client=client), has_fences)
         mistakes = self.mistakes(name, before, after, sources, guard) + self.unsolved(name, after, sources, findings)
         if mistakes:
             notes = "\n".join(f"- {mistake}" for mistake in mistakes)
-            after = code_from(await self.ask(EDIT.render(), f"{message}\n\nYour last version has these mistakes. Avoid them:\n{notes}"))
+            after = code_from(await self.ask(EDIT.render(), f"{message}\n\nYour last version has these mistakes. Avoid them:\n{notes}"), has_fences)
         if len(after) < len(before) * 0.5:
             raise ProjectError(f"The new version of {name} looked incomplete, so it was not saved.")
         if mistakes and self.newly_broken(name, after, sources):
@@ -213,7 +228,7 @@ class ProjectAgent:
             f"Project outline:\n{self.outline(sources)}\n\nMissing file: {name}\nRequest: {instruction}\nWhy it is needed: {listed(findings)}"
             + (f"\n\nExample file: {same[0]}\n```\n{sources[same[0]]}```" if same else "")
         )
-        return code_from(await self.ask(CREATE.render(), message))
+        return code_from(await self.ask(CREATE.render(), message), name.endswith(".md"))
 
     async def work(self, plan: dict) -> AsyncIterator[dict]:
         self.workspace.begin()
@@ -246,7 +261,9 @@ class ProjectAgent:
             name, findings = step["file"], step["findings"]
             yield {"type": "step", "index": index, "state": "running"}
             try:
-                if step["action"] == "create":
+                if step["action"] == "create" and self.workspace.exists(name):
+                    before = after = ""
+                elif step["action"] == "create":
                     before, after = "", await self.create(name, findings, instruction)
                 else:
                     before, after = await self.rewrite(name, findings, instruction, guard)

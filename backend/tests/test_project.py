@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 
 from ultron.db import Database
 from ultron.project import checks, session, spelling, structure
-from ultron.project.agent import ProjectAgent
+from ultron.project.agent import ProjectAgent, code_from
 from ultron.project.workspace import ProjectError, Workspace
 from ultron.prompts import PROJECT_PLAN_SCHEMA, RECHECK_SCHEMA, REVIEW_SCHEMA
 from ultron.server import create_app
@@ -297,3 +297,41 @@ def test_a_class_typo_that_moves_stays_in_the_list(site):
 def test_text_that_is_added_as_a_number_is_found(script, reported):
     sources = {"index.html": '<button data-price="70">Tea</button>', "cart.js": script}
     assert bool(checks.text_numbers(sources)) is reported
+
+
+GUIDE = "# Guide\n\n```bash\nnpm install\n```\n\nThen open the page.\n"
+
+
+@pytest.mark.parametrize("answer", [f"```markdown\n{GUIDE}```", f"Here it is:\n\n```md\n{GUIDE}```\n", GUIDE])
+def test_documents_with_code_blocks_are_kept_whole(answer):
+    assert code_from(answer, True) == GUIDE
+
+
+def test_a_cut_off_document_is_refused():
+    with pytest.raises(ProjectError):
+        code_from(f"```markdown\n{GUIDE}", True)
+
+
+def test_a_page_that_the_user_added_is_not_overwritten(site):
+    agent = ProjectAgent(Workspace(str(site)), ScriptedClient())
+    collect(agent.review())
+    (site / "about.html").write_text("mine", encoding="utf-8")
+    plan = {"mode": "fix", "kinds": ["missing"], "files": [], "instruction": "Complete it."}
+    events = collect(agent.work(plan))
+    assert (site / "about.html").read_text(encoding="utf-8") == "mine"
+    assert not [event for event in events if event["type"] == "change"]
+    assert not [item for item in agent.findings if item["target"] == "about.html"]
+
+
+def test_links_to_any_existing_file_are_accepted(site):
+    (site / "my cv.pdf").write_bytes(b"%PDF")
+    (site / "dist").mkdir()
+    (site / "dist" / "app.js").write_text("", encoding="utf-8")
+    page = '<a href="my%20cv.pdf">CV</a>\n<a href="dist/">Files</a>\n<script src="dist/app.js"></script>\n<a href="old.pdf">Old</a>\n<a href="../outside.js">Out</a>\n'
+    found = checks.missing_references(Workspace(str(site)), {"index.html": page})
+    assert [item["title"] for item in found] == ["old.pdf does not exist"]
+
+
+def test_ids_that_a_script_adds_are_known():
+    sources = {"index.html": '<p id="total"></p>', "app.js": "box.innerHTML = '<b id=\"count\"></b>'\ndocument.getElementById('count')\ndocument.getElementById('cuont')\n"}
+    assert [item["line"] for item in checks.missing_ids(sources)] == [3]

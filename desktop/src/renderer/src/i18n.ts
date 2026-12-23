@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'react'
+import { createContext, useCallback, useContext } from 'react'
 
 const en = {
   newChat: 'New chat',
@@ -353,5 +353,5 @@ export const LanguageContext = createContext<'en' | 'tr'>('en')
 
 export function useText(): (key: Key) => string {
   const language = useContext(LanguageContext)
-  return (key) => languages[language][key] ?? en[key]
+  return useCallback((key: Key) => languages[language][key] ?? en[key], [language])
 }

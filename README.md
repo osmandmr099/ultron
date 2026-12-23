@@ -25,7 +25,7 @@ The interface is available in English and Turkish. Ultron replies in English.
 You need Windows 10 or 11 and [Ollama](https://ollama.com/download). A graphics card with 8 GB of memory is recommended.
 
 1. Download the local model: `ollama pull qwen3:8b`
-2. Download `Ultron-Setup-0.1.0.exe` from the [Releases page](../../releases/latest) and run it.
+2. Download `Ultron-Setup-0.1.1.exe` from the [Releases page](../../releases/latest) and run it.
    The installer is not code signed, so Windows may show "Windows protected your PC". Choose **More info**, then **Run anyway**, or run Ultron from source instead.
 3. Optional: [add a Gemini API key](#get-a-gemini-api-key) to turn on the cloud model. Everything else works without it.
 

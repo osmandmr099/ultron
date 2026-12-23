@@ -40,7 +40,7 @@ def missing_references(workspace: Workspace, sources: dict[str, str]) -> list[di
     for page in (name for name in sources if name.endswith(".html")):
         for line, link in lines_with(REFERENCE, sources[page]):
             target = local_target(page, link)
-            if not target or workspace.exists(target):
+            if not target or workspace.has(target):
                 continue
             siblings = [name for name in sources if PurePosixPath(name).parent == PurePosixPath(target).parent and name.endswith(PurePosixPath(target).suffix)]
             hint = f" The folder has {', '.join(siblings)}." if siblings else ""
@@ -54,13 +54,14 @@ def missing_references(workspace: Workspace, sources: dict[str, str]) -> list[di
 
 def missing_ids(sources: dict[str, str]) -> list[dict]:
     ids = {value for name, text in sources.items() if name.endswith(".html") for _, value in lines_with(IDENTIFIER, text)}
+    added = {value for name, text in sources.items() if name.endswith((".js", ".ts")) for _, value in lines_with(IDENTIFIER, text)}
     return [
         {
             "file": name, "line": line, "kind": "error", "target": None, "title": f"No element has the id {value}",
             "detail": f"The script looks for “{value}”. The pages have these ids: {', '.join(sorted(ids))}.",
         }
         for name, text in sources.items() if name.endswith((".js", ".ts")) and ids
-        for line, value in lines_with(ID_LOOKUP, text) if value not in ids
+        for line, value in lines_with(ID_LOOKUP, text) if value not in ids | added
     ]
 
 

@@ -167,3 +167,21 @@ def test_a_single_task_does_not_show_a_list(api):
     clients["local"].tasks = [{"kind": "action", "text": "Take a note: milk and eggs"}]
     events = send(client, "Take a note: milk and eggs")
     assert not any(event["type"] == "tasks" for event in events) and len(client.get("/notes").json()) == 1
+
+
+def test_a_desktop_task_moves_to_the_local_model_when_the_cloud_fails(api, monkeypatch):
+    client, clients = api
+    clients["local"].routing = {"intent": "action", "complexity": "high", "private": False}
+    working = FakeClient.stream
+
+    async def stream(self, messages, schema=None, temperature=0.4):
+        if self.name == "cloud":
+            raise LLMError("busy")
+        async for part in working(self, messages, schema, temperature):
+            yield part
+
+    monkeypatch.setattr(FakeClient, "stream", stream)
+    events = send(client, "Open Notepad")
+    assert [event["action"]["label"] for event in events if event["type"] == "action"] == ["Notepad"]
+    assert [event["route"]["reason"] for event in events if event["type"] == "route"] == ["complex", "fallback"]
+    assert events[-1]["type"] == "done"

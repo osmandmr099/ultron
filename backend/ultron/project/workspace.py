@@ -3,6 +3,7 @@ import json
 import re
 from datetime import datetime
 from pathlib import Path, PureWindowsPath
+from urllib.parse import unquote
 
 from ..config import data_dir
 
@@ -81,6 +82,13 @@ class Workspace:
         try:
             return self.locate(name, VISIBLE).is_file()
         except ProjectError:
+            return False
+
+    def has(self, link: str) -> bool:
+        try:
+            path = (self.root / unquote(link)).resolve()
+            return path.is_relative_to(self.root) and path.exists()
+        except (OSError, ValueError):
             return False
 
     def write(self, name: str, text: str) -> None:

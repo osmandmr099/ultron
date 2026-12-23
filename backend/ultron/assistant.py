@@ -83,6 +83,12 @@ class Assistant:
         if several:
             yield {"type": "tasks", "tasks": tasks}
 
+    async def respond(self, client, route: Route, text: str, past: list[dict], voice: bool) -> AsyncIterator[dict]:
+        tasks = await self.tasks(text, route, client)
+        events = self.carry_out(tasks, client, route, past, voice) if tasks else self.answer(client, route, text, past, voice)
+        async for event in events:
+            yield event
+
     async def reply(self, text: str, conversation_id: int | None, mode: str, intent: str | None, voice: bool = False) -> AsyncIterator[dict]:
         db = self.db
         settings = db.settings()
@@ -102,18 +108,7 @@ class Assistant:
 
         content, stored = "", False
         try:
-            tasks = await self.tasks(text, route, client)
-            if tasks:
-                meta["tasks"] = tasks
-                async for event in self.carry_out(tasks, client, route, past[client.name], voice):
-                    if event["type"] == "action":
-                        meta.setdefault("actions", []).append(event["action"])
-                    content += event.get("text", "")
-                    yield event
-                if meta["model"] != client.model:
-                    meta["model"] = client.model
-                    yield {"type": "route", **meta}
-            elif route.intent == "news":
+            if route.intent == "news":
                 yield {"type": "status", "status": "reading_news"}
                 order = [cloud, local] if cloud_ready and mode != "local" else [local]
                 digest = news.saved(db) or await news.generate(db, order)
@@ -122,26 +117,27 @@ class Assistant:
                 yield {"type": "route", **meta}
                 yield {"type": "token", "text": content}
             else:
-                try:
-                    async for event in self.answer(client, route, text, past[client.name], voice):
-                        if event["type"] == "token" and meta["model"] != client.model:
-                            meta["model"] = client.model
-                            yield {"type": "route", **meta}
-                        content += event.get("text", "")
-                        yield event
-                except LLMError:
-                    spare = self.backup(client, local, cloud, mode, route.private, local_ready, cloud_ready)
-                    if content or not spare:
-                        raise
-                    route.target, route.reason = spare.name, "fallback"
-                    meta.update(route=route.as_dict(), model=spare.model)
-                    yield {"type": "route", **meta}
-                    async for event in self.answer(spare, route, text, past[spare.name], voice):
-                        if event["type"] == "token" and meta["model"] != spare.model:
-                            meta["model"] = spare.model
-                            yield {"type": "route", **meta}
-                        content += event.get("text", "")
-                        yield event
+                spare = self.backup(client, local, cloud, mode, route.private, local_ready, cloud_ready)
+                while client:
+                    try:
+                        async for event in self.respond(client, route, text, past[client.name], voice):
+                            if event["type"] == "action":
+                                meta.setdefault("actions", []).append(event["action"])
+                            elif event["type"] == "tasks":
+                                meta["tasks"] = event["tasks"]
+                            elif event["type"] == "token" and meta["model"] != client.model:
+                                meta["model"] = client.model
+                                yield {"type": "route", **meta}
+                            content += event.get("text", "")
+                            yield event
+                        client = None
+                    except LLMError:
+                        if content or not spare:
+                            raise
+                        client, spare = spare, None
+                        route.target, route.reason = client.name, "fallback"
+                        meta.update(route=route.as_dict(), model=client.model)
+                        yield {"type": "route", **meta}
             message_id = db.add_message(conversation_id, "assistant", content, route.private, meta)
             stored = True
             yield {"type": "done", "message_id": message_id}

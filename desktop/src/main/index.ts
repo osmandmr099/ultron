@@ -95,7 +95,10 @@ function createWindow(): void {
     webPreferences: { preload: join(__dirname, '../preload/index.js'), backgroundThrottling: false }
   })
   window.once('ready-to-show', () => window?.show())
-  window.on('closed', () => (window = null))
+  window.on('closed', () => {
+    window = null
+    if (!tray) app.quit()
+  })
   window.webContents.setWindowOpenHandler(({ url }) => {
     openExternal(url)
     return { action: 'deny' }

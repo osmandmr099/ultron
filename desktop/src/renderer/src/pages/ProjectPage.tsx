@@ -36,6 +36,8 @@ export function ProjectPage({ request, theme }: Props) {
   const abort = useRef<AbortController | null>(null)
   const open = useRef<Tab[]>([])
   open.current = tabs
+  const saveFirst = useRef('')
+  saveFirst.current = t('saveFirst')
 
   const tab = tabs.find((item) => item.name === current) ?? null
   const unsaved = tabs.some((item) => item.text !== item.saved)
@@ -47,9 +49,15 @@ export function ProjectPage({ request, theme }: Props) {
   const show = useCallback(async (name: string, number?: number) => {
     setProblem('')
     try {
-      if (!open.current.some((item) => item.name === name)) {
+      const known = open.current.find((item) => item.name === name)
+      if (!known || known.text === known.saved) {
         const { text } = await api.get<{ text: string }>(`/project/file?name=${encodeURIComponent(name)}`)
-        setTabs((before) => before.some((item) => item.name === name) ? before : [...before, { name, text, saved: text, revision: 0, before: null, comparing: false }])
+        setTabs((before) => {
+          const tab = before.find((item) => item.name === name)
+          if (!tab) return [...before, { name, text, saved: text, revision: 0, before: null, comparing: false }]
+          if (tab.text !== tab.saved || tab.text === text) return before
+          return before.map((item) => item.name === name ? { ...item, text, saved: text, revision: item.revision + 1 } : item)
+        })
       }
       setCurrent(name)
       if (number) {
@@ -132,6 +140,7 @@ export function ProjectPage({ request, theme }: Props) {
   }, [show])
 
   const openFolder = useCallback(async (path: string) => {
+    if (open.current.some((item) => item.text !== item.saved)) return setProblem(saveFirst.current)
     setProblem('')
     try {
       const opened = await api.post<Project>('/project', { path })

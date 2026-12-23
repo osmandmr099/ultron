@@ -1,7 +1,7 @@
 {
   "name": "ultron",
   "productName": "Ultron",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A hybrid local and cloud desktop assistant for software developers",
   "author": "Osman Demir, Mohammad Poorghadimi Anbardan",
   "license": "MIT",
