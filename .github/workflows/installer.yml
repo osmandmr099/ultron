@@ -1,0 +1,62 @@
+name: Windows installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release that gets the installer
+        default: v0.1.0
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Install packages
+        run: |
+          python -m venv backend/.venv
+          backend/.venv/Scripts/python -m pip install -r backend/requirements.txt -r backend/requirements-dev.txt
+          cd desktop && npm ci
+      - name: Run tests
+        run: |
+          (cd backend && .venv/Scripts/python -m pytest -q)
+          cd desktop && npm run typecheck
+      - name: Build installer
+        run: cd desktop && npm run build:win
+      - name: Install it and start the service
+        shell: pwsh
+        run: |
+          $setup = Get-Item desktop/release/Ultron-Setup-*.exe
+          $install = Start-Process $setup.FullName -ArgumentList '/S' -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw "Setup ended with $($install.ExitCode)" }
+          $env:ULTRON_PORT = '8799'
+          $env:ULTRON_TOKEN = 'ci'
+          $env:ULTRON_DATA_DIR = "$env:RUNNER_TEMP\ultron-data"
+          $service = Get-ChildItem "$env:LOCALAPPDATA\Programs\Ultron" -Recurse -Filter ultron-backend.exe | Select-Object -First 1
+          Start-Process $service.FullName -WorkingDirectory $service.DirectoryName
+          $status = Invoke-RestMethod http://127.0.0.1:8799/status -Headers @{ 'X-Ultron-Token' = 'ci' } -MaximumRetryCount 30 -RetryIntervalSec 2
+          $status | ConvertTo-Json
+          if (-not $status.version) { throw 'The service did not answer' }
+      - name: Add the installer to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          sha256sum desktop/release/Ultron-Setup-*.exe | tee -a "$GITHUB_STEP_SUMMARY"
+          gh release upload "$TAG" desktop/release/Ultron-Setup-*.exe --repo "$GITHUB_REPOSITORY" --clobber
